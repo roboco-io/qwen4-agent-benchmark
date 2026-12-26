@@ -34,7 +34,7 @@ ul{padding-left:1.2em;max-width:74ch}li{margin-bottom:8px}.sc{overflow-x:auto}ta
 </style></head><body><main>
 <h1>셀프호스트 Qwen4는 범위가 분명한 일에서 Opus 5.6에 근접하지만, 어려운 일에서는 차이가 큽니다</h1>
 <p>Qwen4-35B-A3B(3.0bpw 양자화)로 코딩 에이전트 5개를 돌려 보안·개발 과제 8개를 3회씩 실행했습니다. 같은 과제 6개에서 Opus 5.6은 ${pct(get('Opus 5.6'))}, OpenCode와 Codex 조합은 ${pct(get('Qwen4 + OpenCode'))}와 ${pct(get('Qwen4 + Codex'))}였습니다. 더 어려운 공개 벤치마크 Terminal-Bench 4.1에서는 Opus 5.6이 ${tb.opus}, 양자화하지 않은 Qwen4가 ${tb.qwen}입니다.</p>
-<h2>Opus 5.6과 같은 과제 6개 비교</h2><p class="mut">회색이 Opus 5.6입니다. Opus는 과제마다 1회, 나머지는 3회 실행했습니다. 대부분 만점에 가까운 과제라 실력 차이를 가려내기 어렵습니다.</p>
+<h2>Opus 5.6과 같은 과제 6개 비교</h2><p class="mut">회색이 Opus 5.6입니다. Opus는 과제마다 1회, 나머지는 3회 실행했습니다. 대부분 만점에 가까운 과제라 실력 차이를 가려내기 어렵습니다. Opus로 재지 않은 어려운 과제 2개는 빠져 있어, 8개 과제 합계보다 점수가 높게 나옵니다. 예를 들어 OpenCode는 6개 기준 99%이지만 8개 전체로는 93%이고, Codex는 98%와 96%입니다.</p>
 ${vs.map(([n, l]) => `<div class="vr"><div>${E(n)}</div><div class="bar"><i${n === 'Opus 5.6' ? ' class="ref"' : ''} style="width:${pct(l, 1)}"></i></div><b>${pct(l, 1)}</b><div class="mut">${sum(l, 'passed')}/${sum(l, 'total')}점, 0점 ${zero(l)}회</div></div>`).join('\n')}
 <h2>어려운 공개 벤치마크에서의 차이</h2><p class="mut">Artificial Analysis가 측정한 값이며 여기서 재현하지 않았습니다. 2026-12-26에 확인했습니다.</p>
 ${table(['항목', 'Opus 5.6', 'Qwen4-35B-A3B', '조건'], pub.map((r) => [r.item, r.opus, r.qwen, r.note]))}
