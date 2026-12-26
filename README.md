@@ -82,3 +82,9 @@ Qwen4-35B-A3B(3.0bpw 양자화)를 직접 운영하는 GPU에서 돌리고, 코�
 | `output_tokens` | 추론 토큰을 포함한 출력 토큰 수 |
 
 데이터를 고친 뒤 `node scripts/build.mjs`를 실행하면 이 문서의 표와 결과 페이지를 다시 만듭니다.
+
+## 라이선스
+
+- 데이터와 글(`data/`, `docs/`, 이 문서): [CC BY 4.0](LICENSE). 이용할 때 "ROBOCO, 셀프호스트 Qwen4 코딩 에이전트 벤치마크"와 이 저장소 주소를 출처로 적어 주세요.
+- 스크립트(`scripts/`): [MIT](scripts/LICENSE)
+- 예외: `data/public.csv`의 수치와 이를 인용한 부분은 Artificial Analysis와 Qwen4 모델 카드에서 가져온 것입니다. 위 라이선스를 적용하지 않으며, 이용 조건은 원출처를 따릅니다.

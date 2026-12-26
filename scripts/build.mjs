@@ -50,6 +50,7 @@ ${table(['엔진', '생성 속도(토큰/초)', '2만 5천 토큰 입력 뒤 첫
 <h2>장비</h2>${table(['용도', '장비', 'GPU', 'CPU', '메모리', '동시 실행'], csv('hardware').map((r) => [r.use, r.machine, r.gpu, r.cpu, r.ram, r.parallel]))}
 <h2>소프트웨어</h2>${table(['구성', '버전과 설정'], csv('software').map((r) => [r.item, r.value]))}
 <h2>한계</h2><ul><li>과제마다 3회뿐이라 0점 한 번에 합계가 3-5%포인트 움직입니다.</li><li>과제와 정답을 Opus 5.6이 만들었고, Opus는 검수 단계 없이 1회만 실행했습니다. 가장 어려운 과제 2개는 Opus로 재지 않았습니다.</li><li>에이전트에 따라 동시에 실행한 회차 수가 달라, 시간은 GPU를 혼자 쓴 경우로 환산했습니다.</li><li>Claude Code를 Claude가 아닌 모델에 연결하는 것은 공식 지원 범위가 아니므로 참고용입니다.</li><li>과제 원문과 정답, 채점기를 공개하지 않으므로 외부에서 그대로 재현할 수 없습니다.</li></ul>
+<p class="mut">© 2026 ROBOCO. 데이터와 글은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>으로 이용할 수 있습니다. 인용한 공개 벤치마크 수치는 제외합니다. <a href="https://github.com/roboco-io/qwen4-agent-benchmark">데이터와 측정 방법</a></p>
 </main></body></html>
 `);
 console.log('완료', agents.map((a) => a + ' ' + pct(of(a))).join(', '));
