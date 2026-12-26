@@ -1,0 +1,19 @@
+engine,round,test,value
+Basalt,1,생성 속도(tok/s),132.16
+Basalt,1,생성 속도(tok/s),162.79
+Basalt,1,25K 토큰 입력 후 첫 응답(초),5.71
+Basalt,2,생성 속도(tok/s),144.21
+Basalt,2,생성 속도(tok/s),162.48
+Basalt,2,25K 토큰 입력 후 첫 응답(초),5.42
+Strata,1,생성 속도(tok/s),80.24
+Strata,1,생성 속도(tok/s),86.84
+Strata,1,25K 토큰 입력 후 첫 응답(초),9.28
+Strata,2,생성 속도(tok/s),86.36
+Strata,2,생성 속도(tok/s),77.84
+Strata,2,25K 토큰 입력 후 첫 응답(초),7.78
+Magnitude,1,생성 속도(tok/s),27.43
+Magnitude,1,생성 속도(tok/s),35.4
+Magnitude,1,25K 토큰 입력 후 첫 응답(초),16.47
+Magnitude,2,생성 속도(tok/s),22.39
+Magnitude,2,생성 속도(tok/s),11.4
+Magnitude,2,25K 토큰 입력 후 첫 응답(초),17.52

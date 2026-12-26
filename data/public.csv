@@ -1,0 +1,5 @@
+id,item,opus,qwen,note
+tb,Terminal-Bench 4.1 통과율,73.7%,21.2%,"과제 66개를 3회씩. Opus는 추론 강도 max, Qwen4는 표시 없음"
+index,종합 지능 지수 v5.1.1,65,24,"코딩 외 분야 포함. Opus는 max, Qwen4는 xhigh"
+cost,지수 과제 1개당 비용,$11.54,$0.69,"API 가격 기준이며 셀프호스트 비용이 아님"
+price,API 가격(입력/출력 100만 토큰),$4 / $20,$0.06 / $0.36,"Qwen4는 여러 제공자의 가격을 정리한 값"

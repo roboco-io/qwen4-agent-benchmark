@@ -1,0 +1,9 @@
+id,item,value
+model,모델,"Qwen4-35B-A3B, STQ 3.0bpw 양자화(16GB급 파일)"
+engine,추론 엔진,"Basalt 0.11.0 (KV 캐시 int8, 컨텍스트 131,072토큰)"
+sampling,샘플링,"temperature 1.0, top_p 0.95, top_k 20, 추론 강도 high"
+os,서버 OS,Ubuntu 24.04 (AWS Deep Learning Base AMI 2026-12-22)
+gpu,GPU 소프트웨어,"NVIDIA 드라이버 620.70.10, CUDA 13.5, cuBLAS 13.8.0"
+box,실행 컨테이너,"Debian 12, Node.js 24.24.0, Python 3.11.2"
+agents,에이전트,"Codex 0.180.0, OpenCode 1.19.6, Claude Code 2.1.358, Pi 1.11.0, Qwen Code 0.31.1"
+api,모델 연결 방식,"Codex는 Responses API, Claude Code는 Messages API, 나머지는 Chat Completions API"
