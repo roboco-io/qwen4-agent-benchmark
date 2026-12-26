@@ -1,0 +1,83 @@
+<div class="bm" data-read lang="ko">
+<h1 id="title">셀프호스트 Qwen4는 범위가 분명한 일에서 Opus 5.6에 근접하지만, 어려운 일에서는 차이가 큽니다</h1>
+<p>Qwen4-35B-A3B를 직접 운영하는 GPU에서 돌리고, 코딩 에이전트 5개로 보안·개발 과제 8개를 3회씩 실행했습니다. Opus 5.6으로도 잰 과제 6개에서 Opus는 <span data-draw="s-op" data-source="versus" data-field="pct" data-where="stack=Opus%205.6">—</span>, 점수가 높은 두 조합은 <span data-draw="s-oc" data-source="versus" data-field="pct" data-where="stack=Qwen4%20%2B%20OpenCode">—</span>(OpenCode)와 <span data-draw="s-cx" data-source="versus" data-field="pct" data-where="stack=Qwen4%20%2B%20Codex">—</span>(Codex)였습니다. 그러나 더 어려운 공개 벤치마크 Terminal-Bench 4.1에서는 Opus 5.6이 <span data-draw="pub-tb-opus" data-source="public" data-field="opus" data-where="id=tb">—</span>, Qwen4가 <span data-draw="pub-tb-qwen" data-source="public" data-field="qwen" data-where="id=tb">—</span>입니다.</p>
+<p class="mut">회차별 원본 데이터와 측정 방법은 공개 저장소 <a href="https://github.com/roboco-io/qwen4-agent-benchmark">roboco-io/qwen4-agent-benchmark</a>에 있습니다.</p>
+<div class="kpis">
+<div class="card" id="kpi-codex" data-embeddable><div>Qwen4 + Codex</div><div class="big" data-draw="b-cx" data-source="totals" data-field="pct" data-where="agent=Codex">—</div><p class="sub mut"><b>어려운 2개를 포함한 8개 과제</b><br><span data-draw="p-cx" data-source="totals" data-field="passed" data-where="agent=Codex">—</span>/<span data-draw="m-cx" data-source="totals" data-field="total" data-where="agent=Codex">—</span>점, 0점 <span data-draw="z-cx" data-source="totals" data-field="zero" data-where="agent=Codex">—</span>회<br>Opus와 같은 6개만: <span data-draw="s-cx" data-source="versus" data-field="pct" data-where="stack=Qwen4%20%2B%20Codex">—</span></p></div>
+<div class="card" id="kpi-opencode" data-embeddable><div>Qwen4 + OpenCode</div><div class="big" data-draw="b-oc" data-source="totals" data-field="pct" data-where="agent=OpenCode">—</div><p class="sub mut"><b>어려운 2개를 포함한 8개 과제</b><br><span data-draw="p-oc" data-source="totals" data-field="passed" data-where="agent=OpenCode">—</span>/<span data-draw="m-oc" data-source="totals" data-field="total" data-where="agent=OpenCode">—</span>점, 0점 <span data-draw="z-oc" data-source="totals" data-field="zero" data-where="agent=OpenCode">—</span>회<br>Opus와 같은 6개만: <span data-draw="s-oc" data-source="versus" data-field="pct" data-where="stack=Qwen4%20%2B%20OpenCode">—</span></p></div>
+<div class="card" id="kpi-opus" data-embeddable><div>Opus 5.6 + Claude Code</div><div class="big" data-draw="s-op" data-source="versus" data-field="pct" data-where="stack=Opus%205.6">—</div><p class="sub mut"><b>어려운 2개를 뺀 6개 과제</b><br><span data-draw="p-op" data-source="versus" data-field="passed" data-where="stack=Opus%205.6">—</span>/<span data-draw="m-op" data-source="versus" data-field="total" data-where="stack=Opus%205.6">—</span>점, 과제마다 1회<br>어려운 2개는 Opus로 재지 않음</p></div>
+</div>
+
+<section id="opus" data-embeddable>
+<h2>같은 과제 6개에서는 에이전트에 따라 Opus 5.6과의 차이가 달라졌습니다</h2>
+<p class="mut">Opus 5.6으로도 잰 과제 6개의 정답률입니다. 회색이 Opus 5.6이고, 흐린 막대는 검수 단계 없이 PC에서 잰 결과입니다. Opus로 재지 않은 어려운 과제 2개는 빠져 있어, 아래의 8개 과제 합계보다 점수가 높게 나옵니다.</p>
+<div data-draw="versus" style="min-height:300px"></div>
+<h2 style="margin-top:22px">이 비교를 읽을 때 주의할 점</h2>
+<ul>
+<li>과제와 정답을 Opus 5.6이 만들었으므로 Opus에 유리할 수 있습니다.</li>
+<li>Opus는 과제마다 1회만 쟀고, 검수 단계가 없었습니다. Qwen4 조합에는 새 대화에서 결과를 다시 검수하는 단계가 있습니다.</li>
+<li>가장 어려운 새 문제 2개는 Opus로 재지 않았습니다. Qwen4 조합도 이 두 문제에서는 만점을 거의 받지 못했습니다.</li>
+<li>시간은 대략의 비교입니다. Opus는 여섯 과제를 동시에 풀었습니다.</li>
+</ul>
+<h2 id="public" style="margin-top:26px">어려운 공개 벤치마크에서는 차이가 훨씬 큽니다</h2>
+<p>제3자인 Artificial Analysis가 두 모델을 같은 방식으로 잰 값입니다. 이 페이지에서 쓴 3.0bpw 양자화 모델과 하네스로 잰 값이 아니며, 직접 재현하지 않았습니다.</p>
+<div class="sc"><table class="num" data-source="public" data-row-key="id"><thead><tr><th data-field="item">항목</th><th data-field="opus">Opus 5.6</th><th data-field="qwen">Qwen4-35B-A3B</th><th data-field="note">조건</th></tr></thead><tbody data-draw="public"></tbody></table></div>
+<p class="mut" style="margin-top:12px">2026-12-26에 확인했습니다. 출처: <a href="https://artificialanalysis.ai/evaluations/terminalbench-4-1">Terminal-Bench 4.1</a>, <a href="https://artificialanalysis.ai/models/claude-opus-5-6">Opus 5.6</a>, <a href="https://artificialanalysis.ai/models/qwen4-35b-a3b">Qwen4-35B-A3B</a>, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4 모델 카드</a></p>
+<h2 style="margin-top:26px">어디까지 맡길 수 있나</h2>
+<ul>
+<li><b>맡길 만한 일:</b> 로그와 패킷 분석, 코드 감사, 설정 점검, 명세가 분명한 작은 도구 작성. 이런 과제에서는 만점이 많았습니다.</li>
+<li><b>검수하며 맡길 일:</b> 조건이 많은 도구 작성과 복잡한 설정 점검. 완성은 하지만 한두 가지를 놓치거나 명세를 어길 때가 있습니다.</li>
+<li><b>Opus 5.6이 나은 일:</b> 여러 시스템을 함께 다루는 길고 어려운 작업. 공개 벤치마크의 차이가 이런 작업에서 나옵니다.</li>
+</ul>
+</section>
+
+<section id="stack">
+<h2>조합을 고른다면 Codex와 Basalt가 첫 번째 후보입니다</h2>
+<p>모델은 같아도 에이전트에 따라 합계가 84-96%로 달랐습니다. 용도별로는 다음 조합을 권합니다.</p>
+<div class="sc"><table><thead><tr><th>용도</th><th>권하는 조합</th><th>이유</th><th>먼저 확인할 것</th></tr></thead><tbody>
+<tr><td>점수와 안정성이 모두 중요할 때</td><td>Codex + Basalt + 검수</td><td>합계가 가장 높고 0점 회차가 없으며, 시간도 가장 짧은 편입니다.</td><td>엔진이 Responses API를 지원해야 합니다. 컨텍스트 한도 근처에서 답변이 끊기면 다시 시작하는 장치가 필요합니다.</td></tr>
+<tr><td>사람이 지켜보며 쓸 때</td><td>OpenCode + Basalt + 검수</td><td>멈추지 않은 회차의 점수는 Codex와 비슷합니다.</td><td>백그라운드 프로그램을 띄우는 작업에서 자주 멈춥니다. 바깥에서 명령 제한 시간을 걸어야 합니다.</td></tr>
+<tr><td>Chat Completions API만 쓸 수 있을 때</td><td>Pi + Basalt + 검수</td><td>24회 모두 재시도 없이 끝났고 90분 제한을 넘기지 않았습니다.</td><td>명세의 명령 형식을 지켰는지 따로 시험해야 합니다.</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:12px">권고는 이 과제들의 결과에 바탕을 둔 해석입니다. Codex와 OpenCode는 16GB GPU를 쓰는 PC에서 이 방식으로 재지 않았습니다.</p>
+<h2 style="margin-top:26px">추론 엔진은 Basalt가 가장 빨랐습니다</h2>
+<p class="mut">RTX 5060 Ti 16GB PC에서 잰 평균입니다. 짧은 문제 16개의 정답 수는 Basalt와 Strata가 15개로 같았습니다.</p>
+<div class="sc"><table class="num" data-source="engines" data-row-key="engine"><thead><tr><th data-field="engine">엔진</th><th data-field="tps">생성 속도(토큰/초)</th><th data-field="first">2만 5천 토큰 입력 뒤 첫 응답(초)</th></tr></thead><tbody data-draw="engines"></tbody></table></div>
+</section>
+
+<section id="scores" data-embeddable>
+<h2>쉬운 과제는 대부분 만점이었고, 새 문제와 0점 회차가 순위를 갈랐습니다</h2>
+<p class="mut">칸 하나가 1회 실행이며 왼쪽부터 1, 2, 3회차입니다. 색이 진할수록 정답률이 높고, 빨간 테두리는 0점, *는 90분 제한 초과입니다.</p>
+<div class="sc"><table><thead><tr><th>과제 / 만점</th><th>Codex</th><th>OpenCode</th><th>Pi</th><th>Claude Code</th><th>Qwen Code</th></tr></thead><tbody data-draw="grid"></tbody></table></div>
+<p style="margin-top:14px"><b>Codex 점수는 재측정 결과입니다.</b> 처음에는 대화를 줄이는 시점을 정하는 설정을 빠뜨려 <span data-draw="pre-p" data-source="pre" data-field="passed" data-where="agent=Codex">—</span>/<span data-draw="pre-t" data-source="pre" data-field="total" data-where="agent=Codex">—</span>점(<span data-draw="pre-pct" data-source="pre" data-field="pct" data-where="agent=Codex">—</span>)이었습니다. 설정을 고친 뒤 영향을 받을 수 있는 과제 7개를 잘 나온 회차까지 모두 다시 쟀습니다. 회차마다 점수가 흔들리므로, 오른 점수 전부가 설정 덕분이라고 볼 수는 없습니다.</p>
+</section>
+
+<section id="compaction" data-embeddable>
+<h2>실제로 쓸 때는 점수만큼 멈춤과 중단이 중요합니다</h2>
+<div class="sc"><table class="num" data-source="totals" data-row-key="agent"><thead><tr><th data-field="agent">에이전트</th><th data-field="pct">정답률</th><th data-field="zero">0점 회차</th><th data-field="timed_out">90분 초과 회차</th><th data-field="retried">중단 후 재시도한 회차</th><th data-field="waits">5분 가까이 쉰 횟수</th><th data-field="wait_minutes">쉰 시간 합계(분)</th><th data-field="median_minutes">시간 중앙값(분)</th><th data-field="output_tokens_k">평균 출력(천 토큰)</th></tr></thead><tbody data-draw="stab"></tbody></table></div>
+<p class="mut" style="margin-top:12px">에이전트마다 24회 기준입니다. "쉰 횟수"는 모델 요청이 290초 이상 없던 구간이며, 오래 걸리는 정상 명령도 포함할 수 있습니다. 시간은 GPU를 혼자 쓴 경우로 환산한 값입니다.</p>
+<h2 id="zeros" style="margin-top:22px">0점 회차의 원인</h2>
+<div class="sc"><table class="" data-source="runs" data-row-key="run"><thead><tr><th data-field="agent">에이전트</th><th data-field="task_name">과제</th><th data-field="rep">회차</th><th data-field="note">원인</th></tr></thead><tbody data-draw="zeros"></tbody></table></div>
+</section>
+
+<section id="machines">
+<h2>사용한 장비</h2>
+<div class="sc"><table class="" data-source="hardware" data-row-key="id"><thead><tr><th data-field="use">용도</th><th data-field="machine">장비</th><th data-field="gpu">GPU</th><th data-field="cpu">CPU</th><th data-field="ram">메모리</th><th data-field="parallel">동시 실행</th></tr></thead><tbody data-draw="hw"></tbody></table></div>
+<h2 id="software" style="margin-top:26px">소프트웨어 스택</h2>
+<div class="sc"><table class="" data-source="software" data-row-key="id"><thead><tr><th data-field="item">구성</th><th data-field="value">버전과 설정</th></tr></thead><tbody data-draw="sw"></tbody></table></div>
+<p class="mut" style="margin-top:12px">서버 OS, GPU 소프트웨어, 컨테이너 버전은 클라우드 측정 기준입니다. PC도 같은 모델 파일과 Basalt 0.11.0을 씁니다.</p>
+</section>
+
+<section id="method">
+<h2>측정 방법과 한계</h2>
+<ul>
+<li><b>같게 맞춘 조건:</b> 모델 파일, 엔진, 샘플링, 컨텍스트 크기, 지침, 스킬, 전체 90분과 검수 20분 제한. 작업이 끝나면 새 대화에서 결과를 검수하게 했습니다.</li>
+<li><b>다른 조건:</b> Codex, OpenCode, Claude Code는 GPU 1대에서 여러 회차를 동시에 돌렸고, 제한 시간은 혼자 돌린 속도로 환산했습니다. Pi와 Qwen Code는 대부분 1대에서 1회씩 돌렸습니다. 두 에이전트는 과제 문장이 프로세스 이름에 보이는 상태로 실행해 조금 불리했을 수 있습니다.</li>
+<li><b>Claude Code는 참고용입니다.</b> Claude가 아닌 모델에 연결하는 것은 공식 지원 범위가 아닙니다.</li>
+<li><b>표본이 작습니다.</b> 과제마다 3회뿐이라 0점 한 번에 합계가 3-5%포인트 움직입니다.</li>
+<li><b>재실행 1회:</b> Pi의 새 설정 점검 3회차는 첫 시도의 결과를 저장하지 못해 다시 실행한 값입니다.</li>
+<li><b>측정 비용:</b> Pi와 Qwen Code 약 $<span data-draw="c-old" data-source="cost" data-field="estimated_usd" data-where="id=old">—</span>, 나머지 3개와 Codex 재측정 약 $<span data-draw="c-new" data-source="cost" data-field="estimated_usd" data-where="id=new">—</span>입니다. 시간당 가격 상한으로 계산한 추정치이며 실제 청구액은 확인하지 않았습니다.</li>
+<li><b>공개 범위:</b> <a href="https://github.com/roboco-io/qwen4-agent-benchmark">공개 저장소</a>의 데이터와 글은 CC BY 4.0, 스크립트는 MIT 라이선스입니다. 인용한 공개 벤치마크 수치는 제외합니다. 과제 원문과 정답, 채점기는 같은 과제로 다시 측정할 수 있도록 공개하지 않습니다.</li>
+</ul>
+</section>
+</div>

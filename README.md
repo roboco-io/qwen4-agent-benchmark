@@ -67,6 +67,7 @@ Qwen4-35B-A3B(3.0bpw 양자화)를 직접 운영하는 GPU에서 돌리고, 코�
 | `baseline.csv` | Opus 5.6 6회, PC에서 검수 없이 돌린 Qwen4 + Pi 18회 |
 | `speed.csv` | RTX 5060 Ti 16GB PC에서 잰 추론 엔진 3개의 속도 |
 | `hardware.csv`, `software.csv` | 장비 사양, 소프트웨어 버전과 설정 |
+| `cost.csv` | 클라우드 측정 비용 추정치(시간당 가격 상한 기준, 실제 청구액 아님) |
 | `public.csv` | 비교에 인용한 공개 벤치마크 값(2026-12-26 확인) |
 
 `runs.csv`의 주요 열은 다음과 같습니다.
@@ -81,10 +82,10 @@ Qwen4-35B-A3B(3.0bpw 양자화)를 직접 운영하는 GPU에서 돌리고, 코�
 | `waits`, `wait_minutes` | 모델 요청이 290초 이상 없던 구간의 수와 합계(분). 오래 걸리는 정상 명령도 포함할 수 있음 |
 | `output_tokens` | 추론 토큰을 포함한 출력 토큰 수 |
 
-데이터를 고친 뒤 `node scripts/build.mjs`를 실행하면 이 문서의 표와 결과 페이지를 다시 만듭니다.
+데이터를 고친 뒤 `node scripts/build.mjs`를 실행하면 이 문서의 표와 결과 페이지를 다시 만듭니다. 결과 페이지의 글은 `src/body.html`에 있습니다.
 
 ## 라이선스
 
-- 데이터와 글(`data/`, `docs/`, 이 문서): [CC BY 4.0](LICENSE). 이용할 때 "ROBOCO, 셀프호스트 Qwen4 코딩 에이전트 벤치마크"와 이 저장소 주소를 출처로 적어 주세요.
-- 스크립트(`scripts/`): [MIT](scripts/LICENSE)
+- 데이터와 글(`data/`, `docs/`, `src/body.html`, 이 문서): [CC BY 4.0](LICENSE). 이용할 때 "ROBOCO, 셀프호스트 Qwen4 코딩 에이전트 벤치마크"와 이 저장소 주소를 출처로 적어 주세요.
+- 코드(`scripts/`, `src/draw.js`, `src/style.css`): [MIT](scripts/LICENSE)
 - 예외: `data/public.csv`의 수치와 이를 인용한 부분은 Artificial Analysis와 Qwen4 모델 카드에서 가져온 것입니다. 위 라이선스를 적용하지 않으며, 이용 조건은 원출처를 따릅니다.
