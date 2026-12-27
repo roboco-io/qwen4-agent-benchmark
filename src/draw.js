@@ -25,12 +25,14 @@ for (const k in K) { one('b-' + k, 'totals', 'pct', (r) => r.agent === K[k], '%'
 one('s-op', 'versus', 'pct', (r) => r.kind === 'opus', '%'); one('p-op', 'versus', 'passed', (r) => r.kind === 'opus'); one('m-op', 'versus', 'total', (r) => r.kind === 'opus');
 one('pre-pct', 'pre', 'pct', () => true, '%'); one('pre-p', 'pre', 'passed', () => true); one('pre-t', 'pre', 'total', () => true);
 one('c-old', 'cost', 'estimated_usd', (r) => r.id === 'old'); one('c-new', 'cost', 'estimated_usd', (r) => r.id === 'new');
-dash.draw('versus', (el) => {
-  const d = dash.data('versus'); if (d.status !== 'ok') return fail(el, d.status);
-  el.replaceChildren(...d.data.map((r) => {
+dash.draw('versus', (el) => { // Qwen4 조합은 상단 카드와 같은 8개 과제 전체 점수, Opus와 PC 측정은 6개 과제 점수
+  const v6 = dash.data('versus'), t8 = dash.data('totals'); if (v6.status !== 'ok' || t8.status !== 'ok') return fail(el, v6.status !== 'ok' ? v6.status : t8.status);
+  const six = (kind, stack) => v6.data.filter((r) => r.kind === kind).map((r) => ({name: stack, kind, pct: Math.round(r.pct), source: 'versus', where: 'stack=' + encodeURIComponent(r.stack), note: `${r.passed}/${r.total}점, 0점 ${r.zero}회`}));
+  const all = [...t8.data].sort((a, b) => b.passed - a.passed).map((r) => ({name: 'Qwen4 + ' + r.agent, kind: 'verified', pct: r.pct, source: 'totals', where: 'agent=' + encodeURIComponent(r.agent), note: `${r.passed}/${r.total}점, 0점 ${r.zero}회, 6개만 ${v6.data.find((x) => x.stack === 'Qwen4 + ' + r.agent).pct}%`}));
+  el.replaceChildren(...[...six('opus', 'Opus 5.6 (6개 과제)'), ...all, ...six('plain', 'Qwen4 + Pi, 검수 없음 (PC, 6개 과제)')].map((r) => {
     const row = el$('div', 'vr'), bar = el$('div', 'bar'), i = el$('i'), v = el$('b', '', r.pct + '%'); i.style.width = r.pct + '%'; i.style.background = r.kind === 'opus' ? 'var(--cds-chart-muted)' : dash.colors[0]; if (r.kind === 'plain') i.style.opacity = '.45';
-    v.dataset.source = 'versus'; v.dataset.field = 'pct'; v.dataset.where = 'stack=' + encodeURIComponent(r.stack); bar.append(i);
-    row.append(el$('div', '', r.stack), bar, v, el$('div', 'mut n', `${r.passed}/${r.total}점, ${r.runs}회, 중앙값 ${r.median_minutes}분${r.zero ? `, 0점 ${r.zero}회` : ''}`)); return row;
+    v.dataset.source = r.source; v.dataset.field = 'pct'; v.dataset.where = r.where; bar.append(i);
+    row.append(el$('div', '', r.name), bar, v, el$('div', 'mut n', r.note)); return row;
   }));
 });
 dash.draw('grid', (el) => {
