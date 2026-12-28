@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>셀프호스트 Qwen4 코딩 에이전트 벤치마크</title>
 <meta name="description" content="셀프호스트 Qwen4-35B-A3B로 코딩 에이전트 5개를 비교한 벤치마크 결과"><meta property="og:title" content="셀프호스트 Qwen4는 범위가 분명한 일에서 Opus 5.6에 근접하지만, 어려운 일에서는 차이가 큽니다"><meta property="og:description" content="셀프호스트 Qwen4-35B-A3B로 코딩 에이전트 5개를 비교한 벤치마크 결과">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://roboco.io/qwen4-agent-benchmark/"><link rel="canonical" href="https://roboco.io/qwen4-agent-benchmark/">
+<meta property="og:image" content="https://roboco.io/qwen4-agent-benchmark/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="코딩 에이전트별 점수: Codex 96%, OpenCode 93%, Pi 88%, Claude Code 86%, Qwen Code 84%">
+<meta name="twitter:card" content="summary_large_image"><!-- 이미지 원본은 src/og/og.html. 점수가 바뀌면 이미지와 대체 텍스트도 다시 만든다. -->
 <style>
 :root{color-scheme:light dark;--bg:#faf9f5;--color-fg:#1f1e1c;--color-fg-muted:#6b6962;--color-panel:#fff;--color-border-line:#e2dfd6;--link:#1f66bd;--chart-1:#2a78d6;--cds-chart-muted:#8a877e;--cds-chart-status-critical:#c4322b;--font-anthropic-serif:ui-serif,Charter,Cambria,"Times New Roman","Apple SD Gothic Neo","Malgun Gothic",serif;--cds-font-size-heading:20px;--cds-font-size-body:15px;--cds-font-weight-medium:600;--cds-radius:12px;--cds-pad-lg:18px;--cds-gap-lg:20px}
 @media(prefers-color-scheme:dark){:root{--bg:#0f0f0e;--color-fg:#edebe4;--color-fg-muted:#a09d94;--color-panel:#1e1e1c;--color-border-line:#33322e;--link:#7db3f0;--chart-1:#4a90e2;--cds-chart-muted:#77746c;--cds-chart-status-critical:#ef6a62}}

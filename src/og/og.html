@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>셀프호스트 Qwen4, 어떤 코딩 에이전트가 잘 맞을까?</title>
+<style>
+* { box-sizing: border-box }
+html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden }
+body {
+  background: #faf9f5 url("./art.png") center / cover no-repeat;
+  color: #1f1e1c;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+  padding: 48px 56px;
+}
+header { font: 700 26px/32px system-ui, sans-serif; letter-spacing: -1px }
+h1 { margin: 22px 0 28px; font-size: 55px; line-height: 64px;
+     letter-spacing: -2.3px; font-weight: 800; white-space: nowrap }
+ul { width: 628px; margin: 0; padding: 0; font: 600 27px/34px system-ui, sans-serif;
+     letter-spacing: -.8px; font-variant-numeric: tabular-nums }
+li { display: grid; grid-template-columns: 166px 1fr 64px; gap: 14px;
+     height: 50px; align-items: center; white-space: nowrap }
+i { height: 20px; background: #e6e4de; border-radius: 3px }
+i::before { content: ""; display: block; height: 100%; width: var(--score);
+            background: #83827d; border-radius: inherit }
+li:first-child i::before { background: #2a78d6 }
+li:first-child, b { font-weight: 750 }
+b { text-align: right }
+footer { margin-top: 40px; color: #575650; font-size: 23px;
+         line-height: 32px; letter-spacing: -.4px; font-weight: 500 }
+</style>
+</head>
+<body>
+<header>roboco.io</header>
+<h1>셀프호스트 Qwen4,<br>어떤 코딩 에이전트가 잘 맞을까?</h1>
+<ul>
+  <li>Codex<i style="--score:96%"></i><b>96%</b></li>
+  <li>OpenCode<i style="--score:93%"></i><b>93%</b></li>
+  <li>Pi<i style="--score:88%"></i><b>88%</b></li>
+  <li>Claude Code<i style="--score:86%"></i><b>86%</b></li>
+  <li>Qwen Code<i style="--score:84%"></i><b>84%</b></li>
+</ul>
+<footer>보안·개발 과제 8개 × 3회, 420점 만점 기준</footer>
+</body>
+</html>

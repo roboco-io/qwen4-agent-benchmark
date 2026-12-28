@@ -40,6 +40,9 @@ const title = body.match(/<h1[^>]*>(.*?)<\/h1>/)[1], desc = '셀프호스트 Qwe
 fs.writeFileSync(new URL('docs/index.html', root), `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>셀프호스트 Qwen4 코딩 에이전트 벤치마크</title>
 <meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://roboco.io/qwen4-agent-benchmark/"><link rel="canonical" href="https://roboco.io/qwen4-agent-benchmark/">
+<meta property="og:image" content="https://roboco.io/qwen4-agent-benchmark/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="코딩 에이전트별 점수: Codex 96%, OpenCode 93%, Pi 88%, Claude Code 86%, Qwen Code 84%">
+<meta name="twitter:card" content="summary_large_image"><!-- 이미지 원본은 src/og/og.html. 점수가 바뀌면 이미지와 대체 텍스트도 다시 만든다. -->
 <style>
 ${read('src/style.css')}</style></head><body>
 ${body}</body></html>
