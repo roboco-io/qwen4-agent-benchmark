@@ -47,4 +47,8 @@ fs.writeFileSync(new URL('docs/index.html', root), `<!DOCTYPE html>
 ${read('src/style.css')}</style></head><body>
 ${body}</body></html>
 `);
+// 한국어 평가 페이지: src/korean.html에 공유용 태그만 더한다. 수치는 페이지에 직접 적혀 있다.
+const ko = read('src/korean.html'), kt = ko.match(/<h1>(.*?)<\/h1>/)[1], ku = 'https://roboco.io/qwen4-agent-benchmark/korean/', kd = 'PC에서 돌리는 압축 Qwen4-35B-A3B에 같은 문제를 영문과 한국어로 풀게 해 비교한 결과';
+fs.mkdirSync(new URL('docs/korean/', root), { recursive: true });
+fs.writeFileSync(new URL('docs/korean/index.html', root), ko.replace('</title>', () => `</title>\n<meta name="description" content="${kd}"><meta property="og:title" content="${kt}"><meta property="og:description" content="${kd}"><meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="${ku}"><link rel="canonical" href="${ku}"><meta name="twitter:card" content="summary">`));
 console.log('완료', agents.map((a) => a + ' ' + pct(of(a))).join(', '));

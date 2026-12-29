@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>로컬 Qwen4 한국어 성능</title>
+<meta name="description" content="PC에서 돌리는 압축 Qwen4-35B-A3B에 같은 문제를 영문과 한국어로 풀게 해 비교한 결과"><meta property="og:title" content="로컬 Qwen4는 한국어 문서의 사실을 대체로 정확히 다루지만, 한국어 글에 한자가 자주 섞입니다"><meta property="og:description" content="PC에서 돌리는 압축 Qwen4-35B-A3B에 같은 문제를 영문과 한국어로 풀게 해 비교한 결과"><meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://roboco.io/qwen4-agent-benchmark/korean/"><link rel="canonical" href="https://roboco.io/qwen4-agent-benchmark/korean/"><meta name="twitter:card" content="summary">
+<meta name="claude:search" content="로컬 PC에서 돌리는 압축 Qwen4-35B-A3B의 한국어 성능 평가 리포트. 같은 문제를 영문과 한국어로 풀게 해 독해, 전문 지식, 지시 준수, 실무 과제의 점수를 비교하고 Opus 5.6과 견준다. 속도와 토큰 사용량, 막대 그래프와 표, 한자 섞임 사례로 구성된 벤치마크 보고서.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#0f0f0e);--ink:light-dark(#1f1e1c,#edebe4);--mut:light-dark(#625f58,#a8a59b);--panel:light-dark(#fff,#1e1e1c);--line:light-dark(#e2dfd6,#33322e);--ko:light-dark(#2a78d6,#4a90e2);--en:light-dark(#8a877e,#8a877e);--bad:light-dark(#b52a23,#ef6a62);--link:light-dark(#1f66bd,#7db3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 72px}
+h1,.big{font-family:Charter,Cambria,"Apple SD Gothic Neo","Malgun Gothic",serif;font-weight:400}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:0 0 14px;text-wrap:balance}
+h2{font-size:21px;line-height:1.4;margin:0 0 6px;text-wrap:balance}p{margin:0 0 12px;max-width:68ch}section{margin-top:46px}.mut{color:var(--mut)}a{color:var(--link)}
+.scope{border:1px solid var(--ink);border-radius:12px;padding:16px 18px;margin:20px 0 0;max-width:none}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.row small{display:block;color:var(--mut);font-size:14px}
+.b{display:grid;grid-template-columns:50px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:15px}
+.b i{height:14px;border-radius:4px;background:var(--line);overflow:hidden}.b i::before{content:"";display:block;height:100%;width:var(--v);background:var(--c);border-radius:4px}
+.b b{font-variant-numeric:tabular-nums;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.card p{margin:4px 0 0;font-size:15px}.big{font-size:clamp(36px,7vw,52px);line-height:1.15}
+mark{background:none;color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-top:1px solid var(--line)}thead th{border-top:0;font-size:14px;color:var(--mut);font-weight:600}td{font-variant-numeric:tabular-nums}
+ul{margin:0;padding-left:1.2em;max-width:72ch}li{margin-bottom:9px}code{overflow-wrap:anywhere}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+</style></head><body><main>
+<h1>로컬 Qwen4는 한국어 문서의 사실을 대체로 정확히 다루지만, 한국어 글에 한자가 자주 섞입니다</h1>
+<p>PC에서 돌리는 Qwen4에 같은 문제를 영문과 한국어로 풀게 했습니다. 측정한 네 영역 모두 한국어 점수가 더 낮았습니다. 한국어 글쓰기 결과물 20건 중 10건에는 중국어나 일본어 문자가 끼어들어, 검수 없이 내보내기 어려웠습니다.</p>
+<p class="scope"><b>이 결과는 PC용 압축 모델의 성능입니다.</b> 16GB GPU 한 장에서 돌아가도록 약 3비트로 압축한 Qwen4-35B-A3B를 측정했습니다. 압축하지 않은 원본 Qwen4의 성능을 뜻하지 않습니다. 한자 섞임이 모델, 압축, 생성 설정 중 무엇 때문인지는 확인하지 않았습니다.</p>
+
+<section><h2>같은 문제인데 한국어로 물으면 점수가 내려갔습니다</h2>
+<p class="mut">막대는 0%에서 시작합니다. 괄호의 ±는 두 언어 차이의 95% 오차범위입니다.</p><div id="lang"></div>
+<p class="mut" style="margin-top:12px">실무 과제는 8개를 5회씩 실행해 확인한 항목의 통과율입니다. 같은 과제를 반복한 값이라 오차범위를 계산하지 않았습니다.</p></section>
+
+<section><h2>Opus 5.6은 같은 지식 문항에서 언어 차이가 거의 없었습니다</h2>
+<p>두 모델이 함께 푼 전문 지식 140문항의 정답률입니다. Qwen4가 영문으로만 맞힌 16문항 가운데 13문항을 Opus는 한국어로도 맞혔습니다. 따라서 Qwen4의 차이를 번역 품질만으로 설명하기는 어렵습니다.</p><div id="opus"></div></section>
+
+<section><h2>가장 눈에 띄는 결함은 한자 섞임입니다</h2>
+<p>한국어 답변에 한자나 일본어 문자가 들어간 비율입니다. 괄호 안에 쓴 한자와 문제에 원래 있던 글자는 뺐습니다. Opus 5.6은 전문 지식 140건과 실무 24건에서 한 건도 없었습니다.</p>
+<div class="cards"><div class="card"><div class="big">18%</div><p>독해 36/200</p></div><div class="card"><div class="big">38%</div><p>전문 지식 105/280</p></div><div class="card"><div class="big">79%</div><p>지시 준수 79/100. 긴 글을 쓰는 문제가 많습니다.</p></div><div class="card"><div class="big">50%</div><p>실무 글쓰기 10/20. 침해사고 보고서는 5건 모두 해당합니다. JSON으로 답하는 과제는 0/20입니다.</p></div></div>
+<h2 style="margin-top:26px">실제 결과물에서 나온 문장</h2>
+<ul><li>직원 안내문: “현재 사고 원인과<mark>影响</mark> 범위 조사가 계속 진행 중이며”</li><li>침해사고 보고서: “통지 의무 해당 여부에 대한<mark>法务</mark> 검토 착수 시점”</li><li>고객 점검 안내: “부과되지 않으니<mark>放心</mark>하지 않으셔도”. ‘안심’을 뜻하는 중국어가 들어가 문장의 뜻까지 뒤집혔습니다.</li><li>회의 요약: “20일부터 휴가<mark>인ため</mark>, 최유나가”</li></ul></section>
+
+<section><h2>실무에서는 사실을 대부분 지켰지만, 한국어에서만 반복되는 오답이 있었습니다</h2>
+<p>가상의 보안 로그, 회의 메모, 접속 지침, 점검 안내문으로 만든 과제입니다. 숫자는 통과한 확인 항목 수입니다.</p>
+<div class="scroll"><table><thead><tr><th>과제</th><th>Qwen4 영문</th><th>Qwen4 한국어</th><th>Opus 영문</th><th>Opus 한국어</th></tr></thead><tbody id="work"></tbody></table></div>
+<ul style="margin-top:16px"><li><b>연체료 질문을 5회 중 4회 반대로 답했습니다.</b> 안내문에 “연체료는 부과하지 않는다”고 적혀 있는데 “예”라고 답했습니다. 같은 영문 질문은 5회 모두 맞혔습니다.</li><li><b>두 조건을 합치는 계산을 5회 중 3회 포기했습니다.</b> “최대 90일”과 “한 번만 연장”에서 180일을 구하는 질문에 “알 수 없음”이라고 답했습니다. 영문은 5회 모두 맞혔습니다.</li><li><b>자동 채점이 놓친 오류도 있었습니다.</b> 보고서 한 건은 오전 7시 35분의 조치를 본문에서 “당일 오후”라고 썼습니다.</li><li><b>작업 과정이 결과물에 드러난 사례가 있었습니다.</b> 회의 요약 한 건에 “avoid English. Let me write cleanly.”라는 문장이 그대로 남았습니다.</li></ul></section>
+
+<section><h2>한국어로 물으면 두 모델 모두 대체로 토큰과 시간을 더 썼습니다</h2>
+<p>전문 지식 140문항에서 한국어의 평균 출력 토큰은 Qwen4가 영문의 1.4배, Opus 5.6이 1.5배였습니다. Qwen4는 Opus보다 평균 출력 토큰이 약 2배 많았지만 중앙값은 비슷하거나 더 적었습니다. 일부 문제에서 추론이 길어져 평균이 올라간 것입니다.</p>
+<h2 style="margin-top:22px;font-size:17px">평균 출력 토큰 (추론 토큰 포함)</h2><div id="tok"></div>
+<h2 style="margin-top:26px;font-size:17px">평균 응답 시간</h2><div id="sec"></div>
+<ul style="margin-top:16px"><li><b>응답 시간은 사용자가 기다린 시간이며, 모델 자체의 속도가 아닙니다.</b> Opus 시간에는 네트워크 지연과 Claude Code를 실행하는 시간(한 번 재 보니 약 1.3초)이 들어 있고, 요청을 4개씩 동시에 보냈습니다. Qwen4는 한 번에 하나씩 실행했습니다.</li><li><b>Qwen4의 처리 속도는 초당 약 195토큰이었습니다.</b> 전문 지식 140문항의 출력 토큰을 전체 응답 시간으로 나눈 값입니다. 이 출력의 약 70%가 추론 토큰이었고, Opus는 약 19%였습니다.</li><li><b>토큰을 나누는 방식은 모델마다 다릅니다.</b> 모델 사이보다 같은 모델의 영문과 한국어를 비교하는 편이 정확합니다. 입력 토큰은 Opus 쪽에 Claude Code가 덧붙이는 내용이 있어 비교하지 않았습니다.</li></ul></section>
+
+<section><h2>이렇게 쓰는 것을 권합니다</h2>
+<ul><li><b>정보 추출에는 쓸 만합니다.</b> 회의 메모와 로그에서 정보를 뽑는 두 과제는 한국어로도 55개 항목을 모두 통과했습니다.</li><li><b>예·아니요로 답하는 질의응답은 근거 문장을 함께 출력하게 하고 확인하세요.</b> 형식이 올바른 JSON이어도 답이 반대일 수 있습니다.</li><li><b>보고서, 안내문, 요약은 초안으로만 쓰세요.</b> 한자와 일본어 문자를 자동으로 검사해 걸러내고, 사람이 사실과 문장을 확인해야 합니다. 다시 생성하면 얼마나 줄어드는지는 재지 않았습니다.</li></ul></section>
+
+<section><h2>측정 조건</h2><div class="scroll"><table><tbody>
+<tr><th>모델</th><td><code>Qwen4-35B-A3B-STQ-3.000bpw-16GB</code> (Basalt 형식, 약 3비트 압축)</td></tr>
+<tr><th>장비</th><td>RTX 5060 Ti 16GB, RAM 32GB, Windows 11 Pro</td></tr>
+<tr><th>추론 엔진</th><td>Basalt, KV 캐시 int8, 최대 컨텍스트 131,072</td></tr>
+<tr><th>생성 설정</th><td>temperature 1.0, top_p 0.95, top_k 20, 추론 강도 high</td></tr>
+<tr><th>비교 모델</th><td>Claude Opus 5.6, 추론 강도 high, 도구 없음. 생성 설정은 Qwen4와 같지 않습니다.</td></tr>
+<tr><th>독해</th><td><a href="https://huggingface.co/datasets/facebook/belebele">Belebele</a> 200문항, 언어별 1회</td></tr>
+<tr><th>전문 지식</th><td><a href="https://huggingface.co/datasets/li-lab/MMLU-ProX">MMLU-ProX</a> 14개 분야에서 20문항씩 280문항, 언어별 1회. Opus는 이 중 140문항</td></tr>
+<tr><th>지시 준수</th><td><a href="https://huggingface.co/datasets/google/IFEval">IFEval</a>과 <a href="https://huggingface.co/datasets/allganize/IFEval-Ko">IFEval-Ko</a>에서 짝을 이루는 100문항, 언어별 1회. 채점 규칙은 원본을 줄여 새로 구현</td></tr>
+<tr><th>실무</th><td>직접 만든 8개 과제. Qwen4 5회, Opus 3회</td></tr>
+<tr><th>측정일</th><td>2026년 12월 29일</td></tr></tbody></table></div></section>
+
+<section><h2>결과를 읽을 때 주의할 점</h2><ul>
+<li><b>공개 시험의 한국어판에는 어색한 번역이 있습니다.</b> 예를 들어 ‘훈민정음’이 ‘후난정음’으로 옮겨진 문항이 있습니다. Opus는 독해를 풀지 않았으므로 독해에서 번역이 미친 영향은 알 수 없습니다.</li>
+<li><b>지시 준수는 단어와 문장 수를 세는 기준의 영향을 받습니다.</b> 한국어는 띄어쓰기로 단어를 셌습니다. 이 두 규칙을 빼고 92문항을 비교해도 영문 89개, 한국어 79개로 차이가 남았습니다. Opus는 4문항만 시험해 비교에서 뺐습니다.</li>
+<li><b>실무 과제는 짧은 문서 8개뿐입니다.</b> 긴 문서나 다른 업무에서도 같다고 볼 수 없습니다.</li>
+<li><b>직원 안내문의 분량 항목은 점수에서 뺐습니다.</b> 영문은 150단어, 한국어는 500자로 제한이 달라 공정하게 비교할 수 없었습니다.</li>
+<li><b>문장의 자연스러움은 점수로 재지 않았습니다.</b> 한자 섞임과 사실 오류는 결과물을 읽고 확인했지만, 여러 사람이 모델 이름을 가리고 평가한 것은 아닙니다.</li></ul></section>
+<p class="mut" style="margin-top:40px">회차별 점수, 시간, 토큰은 공개 저장소 <a href="https://github.com/roboco-io/qwen4-agent-benchmark">roboco-io/qwen4-agent-benchmark</a>의 <code>data/korean.csv</code>에 있습니다. 같은 모델로 코딩 에이전트를 비교한 결과는 <a href="https://roboco.io/qwen4-agent-benchmark/">코딩 에이전트 벤치마크</a>에 있습니다.</p>
+</main><script>{
+const bar=(n,v,c)=>`<div class="b"><span>${n}</span><i style="--v:${v}%;--c:var(--${c})"></i><b>${v.toFixed(1)}%</b></div>`;
+const val=(n,v,m,u,c)=>`<div class="b" style="grid-template-columns:50px minmax(0,1fr) 74px"><span>${n}</span><i style="--v:${v/m*100}%;--c:var(--${c})"></i><b>${v.toLocaleString('ko')}${u}</b></div>`;
+const vals=(id,m,u,a)=>document.getElementById(id).innerHTML=a.map(([t,s,e,k])=>`<div class="row"><div><b>${t}</b><small>${s}</small></div><div>${val('영문',e,m,u,'en')}${val('한국어',k,m,u,'ko')}</div></div>`).join('');
+vals('tok',1712,'',[['지식, Qwen4','중앙값 영문 333, 한국어 402',808,1130],['지식, Opus 5.6','중앙값 영문 344, 한국어 490',391,583],['추출·질의응답, Qwen4','실무 4개 과제',378,284],['추출·질의응답, Opus 5.6','실무 4개 과제',103,131],['글쓰기, Qwen4','실무 4개 과제',1462,1712],['글쓰기, Opus 5.6','실무 4개 과제',696,913]]);
+vals('sec',9,'초',[['지식, Qwen4','중앙값 영문 2.1초, 한국어 2.5초',4.1,5.7],['지식, Opus 5.6','중앙값 영문 4.6초, 한국어 5.6초',5.1,6.3],['추출·질의응답, Qwen4','실무 4개 과제',2.1,1.8],['추출·질의응답, Opus 5.6','실무 4개 과제',3,3.1],['글쓰기, Qwen4','실무 4개 과제',6.7,9],['글쓰기, Opus 5.6','실무 4개 과제',7.4,8.6]]);
+const rows=(id,a)=>document.getElementById(id).innerHTML=a.map(([t,s,e,k])=>`<div class="row"><div><b>${t}</b><small>${s}</small></div><div>${bar('영문',e,'en')}${bar('한국어',k,'ko')}</div></div>`).join('');
+rows('lang',[['독해','200문항, 차이 4.5%p (±3.2)',99,94.5],['전문 지식','280문항, 차이 5.7%p (±4.4)',234/2.8,218/2.8],['지시 준수','100문항, 차이 15%p (±8.0)',93,78],['실무 과제','245개 항목, 차이 3.7%p',100,236/2.45]]);
+rows('opus',[['Qwen4 (PC)','차이 8.6%p (±6.1)',121/1.4,109/1.4],['Opus 5.6','차이 0.7%p (±2.4)',128/1.4,127/1.4]]);
+document.getElementById('work').innerHTML=[['회의 할 일 추출',25,25,25,15,15,15],['로그 정보 추출',30,30,30,18,18,18],['지침 질의응답',30,27,30,18,18,18],['점검 안내 질의응답',30,26,30,18,18,18],['회의 요약',30,29,30,18,18,18],['점검 안내 요약',30,30,30,18,18,18],['침해사고 보고서',40,39,40,24,24,24],['직원 안내문',30,30,30,17,18,18]].map(([t,a,b,n,c,d,m])=>`<tr><td>${t}</td>${[[a,n],[b,n],[c,m],[d,m]].map(([x,y])=>`<td>${x<y?`<b>${x}</b>`:x}/${y}</td>`).join('')}</tr>`).join('');
+}</script></body></html>
