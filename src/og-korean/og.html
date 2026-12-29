@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>로컬 Qwen4, 한국어는 얼마나 잘할까?</title>
+<style>
+* { box-sizing: border-box }
+html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden }
+body {
+  background: #faf9f5 url("./art.png") center / cover no-repeat;
+  color: #1f1e1c;
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+  white-space: nowrap;
+  padding: 48px 56px;
+  --en: #83827d;
+  --ko: #2a78d6;
+}
+header { font: 700 26px/32px system-ui, sans-serif; letter-spacing: -1px }
+h1 { margin: 22px 0 18px; font-size: 55px; line-height: 64px;
+     letter-spacing: -2.3px; font-weight: 800 }
+ul, footer { width: 628px }
+ul { margin: 0; padding: 0; letter-spacing: -.8px }
+li { display: grid; grid-template-columns: 166px 1fr 70px; column-gap: 14px;
+     grid-template-rows: repeat(2, 26px); height: 70px; align-content: center;
+     align-items: center; font-size: 28px; font-weight: 700 }
+li span { grid-row: span 2 }
+i { height: 15px; background: #e6e4de; border-radius: 3px }
+i::before { content: ""; display: block; height: 100%; width: var(--score);
+            background: var(--en); border-radius: inherit }
+i:last-of-type::before, .ko::before { background: var(--ko) }
+b { text-align: right; font: 750 24px/26px system-ui, sans-serif;
+    font-variant-numeric: tabular-nums }
+footer { margin-top: 18px; display: flex; align-items: center; gap: 22px;
+         color: #575650; font-size: 23px; line-height: 32px;
+         letter-spacing: -.4px; font-weight: 500 }
+footer span { display: flex; align-items: center; gap: 8px; font-weight: 600 }
+footer span:first-child { margin-left: auto }
+footer span::before { content: ""; width: 24px; height: 14px;
+                      border-radius: 3px; background: var(--en) }
+</style>
+</head>
+<body>
+<header>roboco.io</header>
+<h1>로컬 Qwen4,<br>한국어는 얼마나 잘할까?</h1>
+<ul>
+  <li><span>독해</span>
+    <i style="--score:99%"></i><b aria-label="영문 99%">99%</b>
+    <i style="--score:95%"></i><b aria-label="한국어 95%">95%</b>
+  </li>
+  <li><span>전문 지식</span>
+    <i style="--score:84%"></i><b aria-label="영문 84%">84%</b>
+    <i style="--score:78%"></i><b aria-label="한국어 78%">78%</b>
+  </li>
+  <li><span>지시 준수</span>
+    <i style="--score:93%"></i><b aria-label="영문 93%">93%</b>
+    <i style="--score:78%"></i><b aria-label="한국어 78%">78%</b>
+  </li>
+  <li><span>실무 과제</span>
+    <i style="--score:100%"></i><b aria-label="영문 100%">100%</b>
+    <i style="--score:96%"></i><b aria-label="한국어 96%">96%</b>
+  </li>
+</ul>
+<footer>PC용 약 3비트 압축 모델 기준<span>영문</span><span class="ko">한국어</span></footer>
+</body>
+</html>
